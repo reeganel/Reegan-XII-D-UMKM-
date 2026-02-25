@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kedai Kopi Orion</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <div class="container header-content">
+        <div class="logo-area">
+            <i class="fas fa-mug-hot logo-icon"></i>
+            <div class="logo-text">
+                <h1>Kedai Kopi Orion</h1>
+                <span>Orion.inc</span>
+            </div>
+        </div>
+
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Cari minuman favorit...">
+        </div>
+
+        <div class="header-icons">
+            <div class="icon-btn" onclick="toggleFavorites()">
+                <i class="fas fa-heart"></i>
+                <span id="favCount" class="badge">0</span>
+            </div>
+            <div class="icon-btn" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag"></i>
+                <span id="cartCount" class="badge">0</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-text">
+        <h2>Coffee And Music Theory</h2>
+        <p>Biji kopi pilihan, racikan terbaik.</p>
+    </div>
+</section>
+
+<nav class="category-nav">
+    <button class="cat-btn active" onclick="filterCategory('all', this)">Semua</button>
+    <button class="cat-btn" onclick="filterCategory('coffee', this)">Coffee</button>
+    <button class="cat-btn" onclick="filterCategory('non-coffee', this)">Non Coffee</button>
+    <button class="cat-btn" onclick="filterCategory('food', this)">Food</button>
+</nav>
+
+<main class="container">
+    <div id="productList" class="product-grid"></div>
+</main>
+
+<footer>
+    <div class="container footer-content">
+        <div class="footer-col">
+            <h3>Kontak</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Jl. HOS Cokroaminoto Blok sekolah alhasanah No.9, RT.001/RW.003, Sudimara Bar., Kec. Ciledug, Kota Tangerang, Banten 15151
+</p>
+            <p><i class="fab fa-instagram"></i> @kedaikopiorion</p>
+            <p>© 2023 Kedai Kopi Orion</p>
+            <p>Dibuat oleh Reegan El Shirazy XII D</p>
+        </div>
+    </div>
+</footer>
+
+<!-- MODAL PRODUK -->
+<div id="productModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+
+        <div class="modal-header">
+            <img id="modalImg">
+            <div class="modal-title-area">
+                <h2 id="modalName"></h2>
+                <p id="modalPrice"></p>
+            </div>
+        </div>
+
+        <div class="modal-body">
+
+            <div class="option-group">
+                <h4>Pilih Size</h4>
+                <div class="radio-group">
+                    <label class="custom-radio">
+                        <input type="radio" name="size" value="normal" checked onchange="updateModalPrice()">
+                        <span class="radio-label">Normal</span>
+                    </label>
+                    <label class="custom-radio">
+                        <input type="radio" name="size" value="large" onchange="updateModalPrice()">
+                        <span class="radio-label">Large (+3k)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="option-group">
+                <h4>Topping</h4>
+                <div class="checkbox-group">
+                    <label class="custom-checkbox">
+                        <input type="checkbox" class="topping-check" value="Oreo" data-price="6000" onchange="updateModalPrice()">
+                        <span class="label-text">Oreo</span>
+                    </label>
+                    <label class="custom-checkbox">
+                        <input type="checkbox" class="topping-check" value="Boba" data-price="6000" onchange="updateModalPrice()">
+                        <span class="label-text">Boba</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <div>Total: <span id="modalTotalPrice">Rp 0</span></div>
+            <button class="btn-add-cart" onclick="confirmAddToCart()">Tambah</button>
+        </div>
+    </div>
+</div>
+
+<!-- CART -->
+<div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
+<div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <h3>Keranjang</h3>
+        <span class="close-cart" onclick="toggleCart()">&times;</span>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total</span>
+            <span id="cartTotal">Rp 0</span>
+        </div>
+        <button class="btn-checkout" onclick="checkout()">Checkout</button>
+    </div>
+</div>
+
+<div id="notification"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
